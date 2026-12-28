@@ -38,7 +38,7 @@ export const MethodTab: React.FC = () => (
       <SectionTitle desc="읽기 전에 알아야 할 것">이 화면의 성격</SectionTitle>
       <p className="mt-2 max-w-4xl text-slate-700">
         자치법규가 인용한 <b>법령 조문 번호</b>가 현행 법령과 맞는지 대조한 결과. 법제 검토가
-        아니라 기계 대조에 사람 확인을 더한 1차 자료. 개정 여부와 방법은 소관부서 판단.
+        아니라 기계 대조와 AI 판정을 거친 1차 자료. 개정 여부와 방법은 소관부서 판단.
       </p>
     </div>
 
@@ -78,7 +78,7 @@ export const MethodTab: React.FC = () => (
       <ol className="list-decimal pl-5 space-y-1.5 marker:text-slate-400 marker:font-bold">
         <li>
           <b>대상 확정</b> — 교육청 누리집 법무행정 목록 {AS_OF.total}건(조례·규칙·훈령). 전문
-          미러와 이름·공포일 전건 대조해 일치 확인
+          미러와 이름 전건 대조해 일치 확인
         </li>
         <li>
           <b>인용 추출</b> — 본문에서 「법령명」 제○조를 뽑고, <code>같은 법</code>,{' '}
@@ -86,11 +86,11 @@ export const MethodTab: React.FC = () => (
         </li>
         <li>
           <b>시점 대조</b> — 자치법규가 제정·개정된 시점의 법령 조문과 현행 조문을 비교. 개정
-          한 번이 커밋 하나인 법령 저장소를 써서 그 시점의 조문을 그대로 꺼냄
+          한 번이 커밋 하나인 법령 저장소를 써서 그 시점의 조문을 그대로 꺼냄. 인용한 법령명은 법제처 현행 목록과 전부 대조
         </li>
         <li>
-          <b>사람 판정</b> — 자동으로 걸린 후보 {AS_OF.reviewed}건을 문맥과 함께 한 건씩 확인.
-          조문 제목만 바뀐 경우와 조문이 실제로 이동한 경우를 갈라냄
+          <b>AI 판정</b> — 자동으로 걸린 후보 {AS_OF.reviewed}건을 AI가 문맥과 함께 한 건씩 확인.
+          조문 제목만 바뀐 경우와 조문이 실제로 이동한 경우를 갈라냄. 담당자 검토는 거치지 않음
         </li>
       </ol>
     </Card>
