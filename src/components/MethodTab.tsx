@@ -29,7 +29,7 @@ const Ul: React.FC<{ children: React.ReactNode }> = ({ children }) => (
  * 점검 방법과 한계.
  *
  * 목록 탭 아래 각주로 달아 두면 아무도 읽지 않는다. 이 자료는 "조례가 틀렸다"는 말로
- * 읽히기 쉬운데, 실제로는 조문 번호 대조까지만 한 1차 결과다. 무엇을 보지 못하는지가
+ * 읽히기 쉬운데, 실제로는 인용한 조·항·호를 대조한 1차 결과다. 무엇을 보지 못하는지가
  * 무엇을 찾았는지만큼 중요하므로 탭을 따로 뒀다.
  */
 export const MethodTab: React.FC = () => (
@@ -37,7 +37,7 @@ export const MethodTab: React.FC = () => (
     <div>
       <SectionTitle desc="읽기 전에 알아야 할 것">이 화면의 성격</SectionTitle>
       <p className="mt-2 max-w-4xl text-slate-700">
-        자치법규가 인용한 <b>법령 조문 번호</b>가 현행 법령과 맞는지 대조한 결과. 법제 검토가
+        자치법규가 인용한 <b>법령 조문</b>이 현행 법령과 맞는지 대조한 결과. 법제 검토가
         아니라 기계 대조와 AI 판정을 거친 1차 자료. 개정 여부와 방법은 소관부서 판단.
       </p>
     </div>
@@ -77,16 +77,19 @@ export const MethodTab: React.FC = () => (
     >
       <ol className="list-decimal pl-5 space-y-1.5 marker:text-slate-400 marker:font-bold">
         <li>
-          <b>대상 확정</b> — 교육청 누리집 법무행정 목록 {AS_OF.total}건(조례·규칙·훈령). 전문
-          미러와 이름 전건 대조해 일치 확인
+          <b>대상 확정</b> — 교육청 누리집 법무행정 목록 {AS_OF.total}건(조례·규칙·훈령)
         </li>
         <li>
           <b>인용 추출</b> — 본문에서 「법령명」 제○조를 뽑고, <code>같은 법</code>,{' '}
           <code>이하 “법”이라 한다</code> 같은 약칭을 풀어 원래 법령으로 되돌림. 부칙은 제외
         </li>
         <li>
-          <b>시점 대조</b> — 자치법규가 제정·개정된 시점의 법령 조문과 현행 조문을 비교. 개정
-          한 번이 커밋 하나인 법령 저장소를 써서 그 시점의 조문을 그대로 꺼냄. 인용한 법령명은 법제처 현행 목록과 전부 대조. 목록에 실린 항목의 조문은 법제처 원문으로 다시 확인
+          <b>조문 대조</b> — 자치법규가 제정·개정된 시점의 조문과 지금 시행 중인 조문을 비교.
+          현행·과거 조문 모두 법제처 원문 기준
+        </li>
+        <li>
+          <b>항·호 대조</b> — 항·호까지 적힌 인용 {AS_OF.paraChecked}건은 그 항·호의 내용이 다른
+          자리로 옮겨 갔는지까지 확인
         </li>
         <li>
           <b>AI 판정</b> — 자동으로 걸린 후보 {AS_OF.reviewed}건을 AI가 문맥과 함께 한 건씩 확인.
@@ -103,10 +106,7 @@ export const MethodTab: React.FC = () => (
       >
         <Ul>
           <li>
-            <b>항·호 이동</b> — 조(條)까지만 대조. 제○조제2항이 제3항으로 밀린 경우는 안 잡힘
-          </li>
-          <li>
-            <b>행정규칙 인용</b> — 고시·훈령·예규 10여 종. 조문 원문 저장소에 없어 대조 자체가 불가
+            <b>행정규칙 인용</b> — 고시·훈령·예규 10여 종. 도 조례 인용도 이름만 확인
           </li>
           <li>
             <b>조문 번호 없는 인용 {AS_OF.nameOnly}건</b> — 법령명만 든 경우. 제명 변경만 확인
@@ -120,12 +120,12 @@ export const MethodTab: React.FC = () => (
       <Card
         icon={<AlertTriangle className="w-4.5 h-4.5" />}
         title="이 방식으로는 볼 수 없는 것"
-        desc="조문 번호를 보는 방법의 한계"
+        desc="인용한 자리를 보는 방법의 한계"
       >
         <Ul>
           <li>
-            <b>내용 변화</b> — 조문 번호와 제목이 그대로면 통과. 같은 조 안에서 요건·대상·금액이
-            바뀐 경우는 대부분 못 잡음
+            <b>내용 변화</b> — 인용한 자리가 그대로면 통과. 같은 자리에서 요건·대상·금액이 바뀌어
+            조례 내용까지 고쳐야 하는 경우는 대부분 못 잡음
           </li>
           <li>
             <b>위임 미이행</b> — 상위법이 새로 조례에 위임했는데 아직 만들지 않은 경우. 인용을 보는
@@ -160,24 +160,19 @@ export const MethodTab: React.FC = () => (
           . 소관부서는 국가법령정보 자치법규 정보 기준
         </li>
         <li>
-          조문 원문 — 국가법령정보센터 원문을 개정 단위로 보관한 미러{' '}
+          조문 원문 — 법제처{' '}
           <a
             className="font-bold text-blue-700 underline underline-offset-2"
-            href="https://github.com/legalize-kr/legalize-kr"
+            href="https://www.law.go.kr"
             target="_blank"
             rel="noopener noreferrer"
           >
-            legalize-kr
+            국가법령정보센터
           </a>
-          {' · '}
-          <a
-            className="font-bold text-blue-700 underline underline-offset-2"
-            href="https://github.com/legalize-kr/ordinance-kr"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            ordinance-kr
-          </a>
+        </li>
+        <li>
+          자치법규 본문 — 인용 추출은 공개 저장소에 모인 사본에서 하고, 목록에 실린 항목은 법제처
+          본문으로 문구를 다시 확인
         </li>
         <li>각 건의 링크는 국가법령정보센터 해당 조문으로 바로 연결됨</li>
       </Ul>

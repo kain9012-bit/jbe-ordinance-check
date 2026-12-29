@@ -57,8 +57,8 @@ export default function App() {
             상위법은 바뀌었는데 <span className="text-blue-700">아직 그대로인 자치법규</span>
           </h1>
           <p className="mt-2 max-w-3xl text-slate-600">
-            교육청 누리집 자치법규 {AS_OF.total}건이 인용한 법령 조문을 현행 법령과 조 단위로
-            대조한 결과. 조문 번호까지 본 1차 판정이라,{' '}
+            교육청 누리집 자치법규 {AS_OF.total}건이 인용한 법령 조문을 법제처 현행 법령과 조·항·호
+            단위로 대조한 결과. AI가 한 1차 판정이라,{' '}
             <button
               type="button"
               onClick={() => setTab('method')}
@@ -204,7 +204,7 @@ export default function App() {
             전북특별자치도교육청 자치법규 · 상위법령 대조 결과
           </div>
           <div className="text-slate-400">
-            출처 — 교육청 누리집 법무행정, 국가법령정보센터 원문 미러(legalize-kr)
+            출처 — 교육청 누리집 법무행정, 법제처 국가법령정보센터
           </div>
         </div>
       </footer>

@@ -1,4 +1,4 @@
-/** 판정 한 줄. analysis/data.py 가 만드는 src/data/issues.json 의 항목과 같은 모양이다. */
+/** 판정 한 줄. src/data/issues.json 의 항목과 같은 모양이다. */
 export type Issue = {
   /** 자치법규명 */
   name: string;
@@ -55,19 +55,21 @@ export type Group = {
 /** 자료 시점. 수집을 다시 돌리면 이 값도 같이 고친다. */
 export const AS_OF = {
   /** 현행 법령 기준일 */
-  law: '2026.12.28.',
+  law: '2026.12.29.',
   /** 자치법규 기준일 */
-  ordinance: '2026.12.28.',
+  ordinance: '2026.12.29.',
   /** 점검 대상 건수 */
   total: 361,
   /** 종류별 건수 */
   breakdown: '조례 259 · 규칙 74 · 훈령 28',
   /** 대조한 인용 조문 수 */
-  checked: 1604,
+  checked: 1610,
+  /** 그중 항·호까지 적혀 항·호 내용까지 대조한 수 */
+  paraChecked: 802,
   /** 추출한 법령 인용 수 */
   cites: 2042,
   /** AI가 문맥을 보고 판정한 후보 수 */
-  reviewed: 138,
+  reviewed: 219,
   /** 조문 번호까지 적힌 인용 수 */
   withArt: 1556,
   /** 법령명만 들고 조문 번호가 없는 인용 수 */

@@ -18,7 +18,7 @@ export const Header: React.FC<{ tab: Tab; onTab: (t: Tab) => void }> = ({ tab, o
         <span className="flex items-start gap-1.5 min-w-0">
           <Info className="w-3.5 h-3.5 shrink-0 mt-0.5" aria-hidden="true" />
           <span className="min-w-0">
-            <strong className="font-bold text-slate-900">비공식</strong> 자체 점검 자료 · 조문 번호
+            <strong className="font-bold text-slate-900">비공식</strong> 자체 점검 자료 · 인용 조문
             대조까지만 한 1차 판정
           </span>
         </span>
